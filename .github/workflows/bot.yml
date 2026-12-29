@@ -1,28 +1,10 @@
-name: demobot
+name: demobot-webhook
+
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
-permissions:
-  contents: write
-concurrency: demobot
+
 jobs:
-  run:
+  info:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: python ajastin.py
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          SEC_EMAIL: ${{ secrets.SEC_EMAIL }}
-      - name: Tallenna salkku
-        run: |
-          git config user.name "demobot"
-          git config user.email "demobot@users.noreply.github.com"
-          git add salkku.json
-          git diff --cached --quiet || (git commit -m "salkku" && git push)
+      - run: echo "Botti toimii Renderin webhook-palvelussa."
