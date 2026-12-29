@@ -1,0 +1,23 @@
+name: demobot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python bot.py
+      - name: Tallenna salkku
+        run: |
+          git config user.name "demobot"
+          git config user.email "demobot@users.noreply.github.com"
+          git add state.json
+          git commit -m "demobot: uusi ajo"
+          git push
