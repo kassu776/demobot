@@ -2,9 +2,10 @@ name: demobot
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "7,37 * * * *"
 permissions:
   contents: write
+concurrency: demobot
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -14,10 +15,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: python bot.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Tallenna salkku
         run: |
           git config user.name "demobot"
           git config user.email "demobot@users.noreply.github.com"
-          git add state.json
-          git commit -m "demobot: uusi ajo"
-          git push
+          git add salkku.json
+          git diff --cached --quiet || (git commit -m "salkku" && git push)
