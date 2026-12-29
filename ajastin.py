@@ -10,8 +10,87 @@ import signaalit
 perus = bot.handle
 
 
+def keskustele(teksti):
+    t = " ".join(teksti.lower().strip().split())
+    osakkeet = ", ".join(signaalit.TICKERS)
+
+    if any(x in t for x in [
+        "mitä osakkeita seuraat",
+        "mitä osakkeita tarkkailet",
+        "mitä seuraat",
+        "mitä tarkkailet",
+        "seurantalista",
+        "watchlist",
+        "osakelista"
+    ]):
+        return (
+            "Seuraan tällä hetkellä näitä osakkeita:\n\n"
+            + osakkeet
+            + "\n\nEtsin niistä teknisiä LONG- ja SHORT-mahdollisuuksia "
+            "päivätason hintatiedoista.\n\n"
+            "Kirjoita signaalit, niin näytän tämänhetkiset havainnot."
+        )
+
+    if any(x in t for x in [
+        "miksi seuraat",
+        "miksi nämä osakkeet",
+        "miksi juuri nämä"
+    ]):
+        return (
+            "Seurantalistalla on paljon liikkuvia yhdysvaltalaisia osakkeita "
+            "eri aloilta. Mukana on esimerkiksi teknologiaa, sähköautoja "
+            "ja kryptomarkkinoihin liittyviä yhtiöitä.\n\n"
+            "Lista on harjoittelua varten. Se ei ole todistettu "
+            "voittava treidausstrategia."
+        )
+
+    if any(x in t for x in [
+        "mitä osaat",
+        "mitä voit tehdä",
+        "miten käytän",
+        "mitä komentoja",
+        "apu",
+        "help"
+    ]):
+        return (
+            "Voin auttaa seuraavissa asioissa:\n\n"
+            "• signaalit – LONG/SHORT-havainnot\n"
+            "• raportti TSLA – osakeraportti\n"
+            "• salkku – harjoitussalkku\n"
+            "• osta TSLA 100 – virtuaalinen osto\n"
+            "• myy TSLA – virtuaalinen myynti\n"
+            "• nopea / hidas – signaaliviestien väli\n\n"
+            "Voit myös kysyä esimerkiksi: Mitä osakkeita seuraat?"
+        )
+
+    if any(x in t for x in [
+        "mitä kannattaa ostaa",
+        "mitä ostaisin",
+        "mikä osake kannattaa ostaa",
+        "anna ostovinkki",
+        "mikä kannattaa shortata",
+        "mitä shortata"
+    ]):
+        return (
+            "En halua arvata ostoa tai shorttia ilman analyysiä.\n\n"
+            "Kirjoita signaalit tai pyydä yksittäisen osakkeen raportti, "
+            "esimerkiksi raportti NVDA.\n\n"
+            "Muista, että signaalit eivät takaa voittoa."
+        )
+
+    if any(x in t for x in ["hei", "moi", "terve", "moro"]) and len(t.split()) <= 3:
+        return (
+            "Moi! Olen treidausharjoittelun assistenttisi. "
+            "Voit kysyä seurantalistasta tai pyytää osakeraportin. "
+            "Kokeile: Mitä osakkeita seuraat?"
+        )
+
+    return None
+
+
 def handle(text, s):
-    komento = text.strip().lower()
+    alkuperainen = text.strip()
+    komento = alkuperainen.lower()
 
     if komento == "nopea":
         s["vali"], s["viimeksi"] = 5, 0
@@ -24,7 +103,11 @@ def handle(text, s):
     if komento == "signaalit":
         return signaalit.signaalit()
 
-    return perus(text, s)
+    vastaus = keskustele(alkuperainen)
+    if vastaus:
+        return vastaus
+
+    return perus(alkuperainen, s)
 
 
 def ajasta():
