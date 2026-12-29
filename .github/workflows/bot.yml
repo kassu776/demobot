@@ -14,10 +14,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python bot.py
+      - run: python raportti.py
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SEC_EMAIL: ${{ secrets.SEC_EMAIL }}
       - name: Tallenna salkku
         run: |
           git config user.name "demobot"
