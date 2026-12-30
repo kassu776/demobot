@@ -27,6 +27,7 @@ def vastaa(teksti, tila):
     history = history[-12:]
 
     client = genai.Client(api_key=api_key)
+    try:
     response = client.models.generate_content(
         model=MODEL,
         contents=history,
@@ -36,6 +37,9 @@ def vastaa(teksti, tila):
             max_output_tokens=700,
         ),
     )
+except Exception as e:
+    print("GEMINI VIRHE:", repr(e), flush=True)
+    raise
 
     answer = (response.text or "").strip()
     if not answer:
